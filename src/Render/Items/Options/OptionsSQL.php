@@ -2,8 +2,12 @@
 
 namespace okushnirov\core\Render\Items\Options;
 
+use okushnirov\core\Handlers\ErrorHandler;
+
 class OptionsSQL
 {
+  private static bool $isDebug = false;
+  
   public static function get(?\SimpleXMLElement $xml):array
   {
     $query = (string)($xml['sql'] ?? '');
@@ -17,7 +21,9 @@ class OptionsSQL
     
     eval($code);
     
-    //trigger_error(__METHOD__."\nPrepare\n$code\nResult\n$SQL");
+    if (self::$isDebug) {
+      ErrorHandler::debug(__METHOD__."\nPrepare\n$code\nResult\n$SQL");
+    }
     
     return new Options()::fill($xml, $SQL);
   }

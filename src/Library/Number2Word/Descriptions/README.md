@@ -45,7 +45,7 @@ echo $number2Word->run();
    Ідеально підходить для використання в бізнес-логіці, сервісах або чергах:
 
 ```php
-use okushnirov\core\Library\Number2Word\{Service,LocaleUkrainian,LocaleRussian,TextCase};
+use okushnirov\core\Library\Number2Word\{Enums\TextCase,LocaleRussian,LocaleUkrainian,Service};
 
 # Ініціалізація сервісу з потрібною локаллю
 $service = new Service(new LocaleUkrainian());

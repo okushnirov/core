@@ -27,20 +27,6 @@ enum CustomerType
     };
   }
   
-  /**
-   * Use getLabel
-   *
-   * @deprecated
-   */
-  public function getShort(string $lang):string
-  {
-    return match ($this) {
-      CustomerType::COMPANY => 'ru' === $lang ? 'ЮЛ' : 'ЮО',
-      CustomerType::PERSON => 'ru' === $lang ? 'ФЛ' : 'ФО',
-      CustomerType::BUSINESSMAN => 'ru' === $lang ? 'ФЛП' : 'ФОП'
-    };
-  }
-  
   public static function getType(int | string $type, string $customer = ''):?CustomerType
   {
     $type = 'string' === gettype($type) ? mb_convert_case(trim($type), MB_CASE_UPPER) : $type;

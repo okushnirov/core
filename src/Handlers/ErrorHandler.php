@@ -53,6 +53,7 @@ final class ErrorHandler
     $errorString .= $this->errorType[$errorNumber] ?? "[$errorNumber]";
     $errorString .= false === mb_stripos($errorMessage, ' on line ') ? " -> $errorFileName on line $errorLineNumber"
       : '';
+    $errorString .= "\n$errorMessage\n";
     
     return $this->writeLog($errorString);
   }

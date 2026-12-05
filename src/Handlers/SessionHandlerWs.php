@@ -2,33 +2,17 @@
 
 namespace okushnirov\core\Handlers;
 
-use okushnirov\core\Library\{Config, Curl, Enums\Charset};
+use okushnirov\core\Library\{Config, Curl};
+use okushnirov\core\Library\Enums\Charset;
 
 final class SessionHandlerWs implements \SessionHandlerInterface
 {
-  private static ?array $config = null;
+  private ?array $config = null;
+  private int $timeout = 5;
   
   public function __construct()
   {
-    session_set_save_handler([
-      $this,
-      'open'
-    ], [
-      $this,
-      'close'
-    ], [
-      $this,
-      'read'
-    ], [
-      $this,
-      'write'
-    ], [
-      $this,
-      'destroy'
-    ], [
-      $this,
-      'gc'
-    ]);
+    session_set_save_handler($this);
   }
   
   public function close():bool
@@ -38,12 +22,12 @@ final class SessionHandlerWs implements \SessionHandlerInterface
   
   public function destroy(string $id):bool
   {
-    return 0 === (int)(self::ws('destroy', ['id' => $id])['error'] ?? -1);
+    return 0 === (int)($this->ws('destroy', ['id' => $id])['error'] ?? -1);
   }
   
   public function gc(int $max_lifetime):int | false
   {
-    $response = self::ws('gc', ['max_lifetime' => $max_lifetime]);
+    $response = $this->ws('gc', ['max_lifetime' => $max_lifetime]);
     
     return 0 === (int)($response['error'] ?? -1) ? (int)($response->count ?? 0) : false;
   }
@@ -55,14 +39,14 @@ final class SessionHandlerWs implements \SessionHandlerInterface
   
   public function read(string $id):string | false
   {
-    $response = self::ws('read', ['id' => $id]);
+    $response = $this->ws('read', ['id' => $id]);
     
     return 0 === (int)($response['error'] ?? -1) ? trim($response->data ?? '') : false;
   }
   
   public function write(string $id, string $data):bool
   {
-    return 0 === (int)(self::ws('write', [
+    return 0 === (int)($this->ws('write', [
         'id' => $id,
         'data' => $data
       ])['error'] ?? -1);
@@ -72,9 +56,9 @@ final class SessionHandlerWs implements \SessionHandlerInterface
   {
     Config::load(['session.php']);
     
-    self::$config ??= Config::get('session') ?? null;
+    $this->config ??= Config::get('session') ?? null;
     
-    if (empty(self::$config)) {
+    if (empty($this->config)) {
       throw new \Exception('Empty session settings');
     }
     
@@ -91,9 +75,9 @@ final class SessionHandlerWs implements \SessionHandlerInterface
     
     $request->formatOutput = true;
     
-    $response = Curl::exec(self::$config['url'.(TEST_SERVER ? 'Test' : '')] ?? self::$config['url'] ?? '', [
+    $response = Curl::exec($this->config['url'.(TEST_SERVER ? 'Test' : '')] ?? $this->config['url'] ?? '', [
       'Content-Type: application/xml;charset=utf-8'
-    ], $request->saveXML(), timeout: 3);
+    ], $request->saveXML(), timeout: $this->timeout);
     
     try {
       $xml = $response && 200 === Curl::$curlHttpCode ? new \SimpleXMLElement($response) : null;

@@ -1,6 +1,6 @@
 <?php
 
-namespace okushnirov\core\Library\Number2Word;
+namespace okushnirov\core\Library\Number2Word\Interfaces;
 
 interface LocaleInterface
 {

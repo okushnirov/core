@@ -69,7 +69,7 @@ final class DbSQLAnywhere implements DbSQL
     if (self::$isDebug) {
       ErrorHandler::debug(__METHOD__." for[$connection][$user:***] -> $connectString -> ".(self::$connect ? 'ok ['
           .self::$connect.']' : 'failed')."\n".json_encode(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0],
-          JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
+          JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
         ."\nsettings[$c->connection][$c->user:***] charsetDB[".self::$charsetDB->value.']');
     }
     
@@ -85,7 +85,7 @@ final class DbSQLAnywhere implements DbSQL
     if (!self::$connect) {
       if (self::$isDebug) {
         ErrorHandler::debug(__METHOD__." connect not exist\n".json_encode(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS,
-            1)[0], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            1)[0], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
       }
       
       return;
@@ -94,7 +94,7 @@ final class DbSQLAnywhere implements DbSQL
     if (self::$isDebug) {
       ErrorHandler::debug(__METHOD__.' for['.self::$connect."] disconnect\n"
         .json_encode(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0],
-          JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+          JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     }
     
     self::$connect = self::$connect && !sasql_disconnect(self::$connect);
@@ -108,7 +108,7 @@ final class DbSQLAnywhere implements DbSQL
       if (self::$isDebug) {
         ErrorHandler::debug(__METHOD__." connect [$connection][$user:***] not exist\n"
           .json_encode(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0],
-            JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
       }
       
       return false;
@@ -119,7 +119,7 @@ final class DbSQLAnywhere implements DbSQL
     if (self::$isDebug) {
       ErrorHandler::debug(__METHOD__." for[".self::$connect."] ".(false === $queryStringEscaped ? 'error' : 'ok')."\n"
         .json_encode(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0],
-          JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
+          JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
         ."\n[$queryString]->[$queryStringEscaped]");
     }
     
@@ -133,7 +133,7 @@ final class DbSQLAnywhere implements DbSQL
     self::clearProperties();
     
     $backtrace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0];
-    $trace = json_encode($backtrace, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    $trace = json_encode($backtrace, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     
     if (empty($queryString)) {
       if (self::$isDebug) {

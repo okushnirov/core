@@ -24,9 +24,10 @@ class Options extends Render
     }
     
     if (self::$isDebug) {
-      trigger_error(__METHOD__."\nValues:\n".json_encode($values, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
-        ."\nSource:\n".json_encode($source, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)."\nDestination:\n"
-        .json_encode($destination, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+      ErrorHandler::debug(__METHOD__."\nValues:\n".json_encode($values,
+          JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\nSource:\n".json_encode($source,
+          JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\nDestination:\n"
+        .json_encode($destination, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     }
     
     return [
@@ -96,7 +97,7 @@ class Options extends Render
       }
       
       if (self::$isDebug) {
-        trigger_error(__METHOD__."\noptions value(".gettype($value)
+        ErrorHandler::debug(__METHOD__."\noptions value(".gettype($value)
           .")=$value\noptions default($type) $default\ncompare value = default = [".('' !== $default
             && $value === $default)."]");
       }

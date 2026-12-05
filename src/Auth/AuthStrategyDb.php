@@ -3,6 +3,7 @@
 namespace okushnirov\core\Auth;
 
 use okushnirov\core\Auth\Interfaces\AuthStrategy;
+use okushnirov\core\Handlers\ErrorHandler;
 use okushnirov\core\Library\{Config, DbSQLAnywhere};
 
 final class AuthStrategyDb implements AuthStrategy
@@ -32,7 +33,7 @@ final class AuthStrategyDb implements AuthStrategy
       : $this->connection;
     
     if ($this->isDebug) {
-      trigger_error(__METHOD__." connection\ncall: $this->connection\nstart: $connectNumber");
+      ErrorHandler::debug(__METHOD__." connection\ncall: $this->connection\nstart: $connectNumber");
     }
     
     if (false !== $connectNumber && !isset($settings->dbase->{"$connectNumber"})) {

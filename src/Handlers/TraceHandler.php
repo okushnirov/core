@@ -22,6 +22,6 @@ final class TraceHandler
     }
     
     ErrorHandler::debug("HTTP ".$this->http_code."\n".json_encode($this->trace,
-        JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
   }
 }

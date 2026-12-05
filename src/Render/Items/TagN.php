@@ -30,7 +30,6 @@ class TagN extends Render implements HtmlInterface
       $currentTime = new \DateTime()->format('YmdHis');
       $attribute .= ' data-target="'.('crypt' === (string)$xmlItem['target'] ? Crypt::action($currentTime, Encrypt::CHR)
           : $currentTime).'"';
-      
       unset($xmlItem['target']);
     }
     

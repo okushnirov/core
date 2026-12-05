@@ -2,6 +2,8 @@
 
 namespace okushnirov\core\Library\Number2Word;
 
+use okushnirov\core\Library\Number2Word\Interfaces\LocaleInterface;
+
 class LocaleUkrainian implements LocaleInterface
 {
   public function getCentsDeclensions(string $currency):array

@@ -122,7 +122,7 @@ class Render
           'scale' => (int)$item['scale'],
           'value' => (string)$item,
           'width' => (int)$item['width'],
-          'default' => preg_replace('/\'/u', '', (string)($item['default'] ?? ''))
+          'default' => preg_replace('/\'/u', '', (string)($item['default'] ?? '')),
         ];
         
         break;

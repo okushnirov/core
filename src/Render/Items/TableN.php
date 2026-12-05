@@ -190,29 +190,6 @@ class TableN extends Render implements HtmlInterface
       $tdAttr .= " aria-label='$thName'";
       $tdName = Str::prepare($row[$field] ?? '');
       
-      /*
-      $data->tdDictID = (int)($column->td['dictID'] ?? 0);
-      $data->tdName = 0 < $data->tdDictID && isset(self::$dict[$data->tdDictID][$row[$data->field]])
-        ? self::$dict[$data->tdDictID][$row[$data->field]] : Str::prepare($row[$data->field] ?? '');
-      
-      if ($data->tdDictID) {
-        $data->tdDictValues = explode(';', trim($data->tdName, ';'));
-        $data->tdDictName = [];
-        
-        foreach ($data->tdDictValues as $tdDictValue) {
-          foreach (self::$dict[$data->tdDictID] as $dictRow) {
-            if ($dictRow['id'] === $tdDictValue) {
-              $data->tdDictName[] = empty($dictRow[$column->td['dictFieldName'].Lang::getShort(Lang::$lang)])
-                ? (empty($dictRow[(string)$column->td['dictFieldName']]) ? ''
-                  : $dictRow[(string)$column->td['dictFieldName']]) : $dictRow[$column->td['dictFieldName']
-                .Lang::getShort(Lang::$lang)];
-            }
-          }
-        }
-        
-        $data->tdName = empty($data->tdDictName) ? $data->tdName : implode('<br>', $data->tdDictName);
-      }*/
-      
       $html .= "
         <td $tdAttr>$tdName</td>";
     }

@@ -2,6 +2,7 @@
 
 namespace okushnirov\core\Auth;
 
+use okushnirov\core\Handlers\ErrorHandler;
 use okushnirov\core\Library\Enums\{Auth, SessionType};
 
 final class Authorization
@@ -27,8 +28,8 @@ final class Authorization
     }
     
     if ($this->isDebug) {
-      trigger_error(__METHOD__.' user['.$this->session->getUserLogin().'] isLogin['.$this->session->isLogin().'] call['
-        .(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['file'] ?? 'Unknown file').']');
+      ErrorHandler::debug(__METHOD__.' user['.$this->session->getUserLogin().'] isLogin['.$this->session->isLogin()
+        .'] call['.(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0]['file'] ?? 'Unknown file').']');
     }
   }
   
@@ -36,7 +37,7 @@ final class Authorization
     Auth $type = Auth::DB_USER, bool | int | null $connection = false, SessionType $sessionType = SessionType::WS):bool
   {
     if ($this->isDebug) {
-      trigger_error(__METHOD__." authType[$type->name] connection[$connection] session[$sessionType->name]");
+      ErrorHandler::debug(__METHOD__." authType[$type->name] connection[$connection] session[$sessionType->name]");
     }
     
     if (is_null($this->session->getUserLogin())) {
@@ -61,7 +62,7 @@ final class Authorization
     try {
       $xmlUserData = new UserAuthWS($this->session->getUserLogin(), $this->session->getUserID(), $sessionType)->get();
     } catch (\Exception $e) {
-      trigger_error(__METHOD__.' UserAuthWS get error code ['.$e->getCode().'] message ['.$e->getMessage().']');
+      ErrorHandler::debug(__METHOD__.' UserAuthWS get error code ['.$e->getCode().'] message ['.$e->getMessage().']');
       $xmlUserData = null;
     }
     

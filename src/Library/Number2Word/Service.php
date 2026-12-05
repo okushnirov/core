@@ -2,6 +2,9 @@
 
 namespace okushnirov\core\Library\Number2Word;
 
+use okushnirov\core\Library\Number2Word\Enums\TextCase;
+use okushnirov\core\Library\Number2Word\Interfaces\LocaleInterface;
+
 readonly class Service
 {
   public function __construct(private LocaleInterface $locale = new LocaleUkrainian())

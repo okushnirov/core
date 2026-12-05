@@ -6,6 +6,8 @@ use okushnirov\core\Library\{User, WebService};
 
 class OptionsWS
 {
+  private static bool $isDebug = false;
+  
   public static function get(?\SimpleXMLElement $xml):mixed
   {
     $wsName = trim($xml['name'] ?? '');
@@ -19,7 +21,7 @@ class OptionsWS
     $handlerMethod = '';
     
     try {
-      $webService = new WebService();
+      $webService = new WebService(isDebug: self::$isDebug);
       $ws = $webService->get($wsName);
       
       $auth = trim($xml['auth'] ?? '');

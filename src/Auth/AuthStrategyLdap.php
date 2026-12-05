@@ -3,6 +3,7 @@
 namespace okushnirov\core\Auth;
 
 use okushnirov\core\Auth\Interfaces\AuthStrategy;
+use okushnirov\core\Handlers\ErrorHandler;
 use okushnirov\core\Library\Config;
 
 final class AuthStrategyLdap implements AuthStrategy
@@ -29,7 +30,7 @@ final class AuthStrategyLdap implements AuthStrategy
     $ldap = $settings->login->ldap->{0};
     
     if ($this->isDebug) {
-      trigger_error(__METHOD__." Settings\n".json_encode($ldap,
+      ErrorHandler::debug(__METHOD__." Settings\n".json_encode($ldap,
           JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     }
     
@@ -55,7 +56,7 @@ final class AuthStrategyLdap implements AuthStrategy
     
     if (!$connect) {
       if ($this->isDebug) {
-        trigger_error(__METHOD__." Connect to $ldap->host:$ldap->port is failed");
+        ErrorHandler::debug(__METHOD__." Connect to $ldap->host:$ldap->port is failed");
       }
       
       return false;
@@ -65,7 +66,7 @@ final class AuthStrategyLdap implements AuthStrategy
     
     if (!$bind) {
       if ($this->isDebug) {
-        trigger_error(__METHOD__." Bind [$loginWithDomain:***] is failed");
+        ErrorHandler::debug(__METHOD__." Bind [$loginWithDomain:***] is failed");
       }
       
       return false;
@@ -79,7 +80,7 @@ final class AuthStrategyLdap implements AuthStrategy
       $resultSearchLDAP = ldap_search($connect, $ldap->base, $filter);
       
       if ($this->isDebug) {
-        trigger_error(__METHOD__." Base $ldap->base\n Filter $filter");
+        ErrorHandler::debug(__METHOD__." Base $ldap->base\n Filter $filter");
       }
       
       if (false === $resultSearchLDAP) {
@@ -102,7 +103,8 @@ final class AuthStrategyLdap implements AuthStrategy
     $this->session->setLoginStatus($hasValidGroup);
     
     if ($this->isDebug) {
-      trigger_error(__METHOD__.' Result ['.$this->session->getUserLogin().'] isAdmin ['.$this->session->isAdmin().']');
+      ErrorHandler::debug(__METHOD__.' Result ['.$this->session->getUserLogin().'] isAdmin ['.$this->session->isAdmin()
+        .']');
     }
     
     return $this->session->isLogin();

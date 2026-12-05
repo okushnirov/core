@@ -39,7 +39,8 @@ final class UBKI
     $this->sessionID = $fileData->{date('Y-m-d')} ?? '';
     
     if ($this->isDebug) {
-      trigger_error(__METHOD__.' '.json_encode($fileData, JSON_PRETTY_PRINT)."\nSessionID = ".$this->sessionID);
+      trigger_error(__METHOD__.' '.json_encode($fileData,
+          JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)."\nSessionID = ".$this->sessionID);
     }
     
     # Get new sessionID

@@ -3,7 +3,8 @@
 namespace okushnirov\core\Library;
 
 use okushnirov\core\Library\Enums\Charset;
-use okushnirov\core\Library\Number2Word\{Language, LocaleRussian, LocaleUkrainian, Service, TextCase};
+use okushnirov\core\Library\Number2Word\Enums\{Language, TextCase};
+use okushnirov\core\Library\Number2Word\{LocaleRussian, LocaleUkrainian, Service};
 
 class Number2Word
 {

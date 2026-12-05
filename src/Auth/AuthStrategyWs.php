@@ -3,6 +3,7 @@
 namespace okushnirov\core\Auth;
 
 use okushnirov\core\Auth\Interfaces\AuthStrategy;
+use okushnirov\core\Handlers\ErrorHandler;
 use okushnirov\core\Library\{Config, Lang, WebService};
 
 class AuthStrategyWs implements AuthStrategy
@@ -50,7 +51,7 @@ class AuthStrategyWs implements AuthStrategy
       $jsonUserData = new \stdClass();
       
       if ($this->isDebug) {
-        trigger_error(__METHOD__." WebService Exception: ".$e->getMessage());
+        ErrorHandler::debug(__METHOD__." WebService Exception: ".$e->getMessage());
       }
     }
     

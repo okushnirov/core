@@ -16,10 +16,6 @@ class RowFields extends Render implements HtmlInterface
   private static bool $isDebug = false;
   private static bool $isDisabled = false;
   private static bool $isMoved = true;
-  private static array $remove = [
-    'uk' => 'Видалити',
-    'ru' => 'Удалить'
-  ];
   
   public static function html(
     \SimpleXMLElement $xmlItem, int $objID = 0, \SimpleXMLElement | bool $xmlData = false,
@@ -110,7 +106,11 @@ class RowFields extends Render implements HtmlInterface
         ? ''
         : self::getRow($xmlItem, -1).'<div class="fld-action">
 <button type="button" data-ref="row-add">'.(self::$add[Lang::$lang] ?? 'Add').'</button>
-<button type="button" data-ref="row-remove" disabled="">'.(self::$remove[Lang::$lang] ?? 'Remove').'</button>
+<button type="button" data-ref="row-remove" disabled="">'.match (Lang::$lang) {
+          'en' => 'Remove',
+          'ru' => 'Удалить',
+          default => 'Видалити'
+        }.'</button>
 <input class="fld-cell-el" type="hidden" name="row:change"/>
 </div>').'</div>';
     
