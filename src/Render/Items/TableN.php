@@ -125,9 +125,8 @@ class TableN extends Render implements HtmlInterface
               $isTdPrepare = self::isTrue($column['prepare'] ?? '');
               $tdClass = trim($column['class'] ?? '');
               $tdValue = $isTdPrepare ? Str::prepare($column['value']) : $column['value'];
-              $tdAttribute = isset($arrayColumnsLabel[$indexCol]) ? Str::prepare(mb_eregi_replace('<br>', ' ',
+              $tdAttribute = isset($arrayColumnsLabel[$indexCol]) ? Str::prepare(preg_replace('/<br>/iu', ' ',
                 $arrayColumnsLabel[$indexCol])) : '';
-              
               $html .= "
         <td class='$tdClass' aria-label='$tdAttribute'>$tdValue</td>";
               

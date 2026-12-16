@@ -10,8 +10,8 @@ final class HighLight
       return $text;
     }
     
-    $sanitized = mb_ereg_replace("\*|\||\&|\(|\)|\~|\[|\]", ' ', $searchString);
-    $sanitized = preg_replace('/\s+/', ' ', trim($sanitized));
+    $sanitized = preg_replace('/[*|&()~\[\]]/u', ' ', $searchString);
+    $sanitized = preg_replace('/\s+/u', ' ', trim($sanitized ?? ''));
     
     if ('' === $sanitized) {
       return $text;

@@ -5,7 +5,8 @@ namespace okushnirov\core\Handlers;
 use okushnirov\core\Library\{Config, Curl};
 use okushnirov\core\Library\Enums\Charset;
 
-final class SessionHandlerWs implements \SessionHandlerInterface
+final class SessionHandlerWs
+  implements \SessionHandlerInterface, \SessionIdInterface, \SessionUpdateTimestampHandlerInterface
 {
   private ?array $config = null;
   private int $timeout = 5;
@@ -18,6 +19,11 @@ final class SessionHandlerWs implements \SessionHandlerInterface
   public function close():bool
   {
     return true;
+  }
+  
+  public function create_sid():string
+  {
+    return session_create_id();
   }
   
   public function destroy(string $id):bool
@@ -44,6 +50,20 @@ final class SessionHandlerWs implements \SessionHandlerInterface
     return 0 === (int)($response['error'] ?? -1) ? trim($response->data ?? '') : false;
   }
   
+  public function updateTimestamp(string $id, string $data):bool
+  {
+    return $this->write($id, $data);
+  }
+  
+  public function validateId(string $id):bool
+  {
+    $response = $this->ws('validate', ['id' => $id]);
+    
+    return !is_null($response)
+      && 0 === (int)($response['error'] ?? -1)
+      && 1 === (int)($response['valid'] ?? 0);
+  }
+  
   public function write(string $id, string $data):bool
   {
     return 0 === (int)($this->ws('write', [
@@ -54,7 +74,9 @@ final class SessionHandlerWs implements \SessionHandlerInterface
   
   private function ws(string $method, array $data = []):?\SimpleXMLElement
   {
-    Config::load(['session.php']);
+    if (null === $this->config) {
+      Config::load(['session.php']);
+    }
     
     $this->config ??= Config::get('session') ?? null;
     

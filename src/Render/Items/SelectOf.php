@@ -78,18 +78,24 @@ class SelectOf extends Render implements HtmlInterface
     $optionSource .= Options::list($source, 'string', '', $sourcePrepare, 1, $sourceFilter);
     
     # Source Container
+    $sourceContainer = isset($xmlItem->source->container)
+      ? Render::xml2HTML(Render::xml2DOM($xmlItem->source->container->children()), $objID, $xmlData, $variables) : '';
+    
     $htmlS = $isReadonly
       ? ''
-      : mb_eregi_replace('#source', "<select ".self::getAttribute($xmlItem->source->select).">$optionSource</select>",
-        isset($xmlItem->source->container) ? Render::xml2HTML(Render::xml2DOM($xmlItem->source->container->children()),
-          $objID, $xmlData, $variables) : '');
+      : preg_replace('/#source/iu', "<select ".self::getAttribute($xmlItem->source->select).">$optionSource</select>",
+        $sourceContainer);
     
     # Destination Container
-    $htmlD = mb_eregi_replace('#dest:items', self::options($dest, $destPrepare), mb_eregi_replace('#dest:input',
-      $isReadonly ? "<input class=\"$destClass\" readonly=\"\" type=\"hidden\" value=\"\"/>"
-        : "<input class=\"$destClass\" $destAttribute value=\"$value\"/>", isset($xmlItem->destination->container)
-        ? Render::xml2HTML(Render::xml2DOM($xmlItem->destination->container->children()), $objID, $xmlData, $variables)
-        : ''));
+    $destContainer = isset($xmlItem->destination->container)
+      ? Render::xml2HTML(Render::xml2DOM($xmlItem->destination->container->children()), $objID, $xmlData, $variables)
+      : '';
+    
+    $destInput = $isReadonly ? "<input class=\"$destClass\" readonly=\"\" type=\"hidden\" value=\"\"/>"
+      : "<input class=\"$destClass\" $destAttribute value=\"$value\"/>";
+    
+    $htmlD = preg_replace('/#dest:items/iu', self::options($dest, $destPrepare),
+      preg_replace('/#dest:input/iu', $destInput, $destContainer));
     
     return "<{$xmlItem->getName()} ".self::getAttribute($xmlItem).">$htmlS$htmlD</{$xmlItem->getName()}>";
   }

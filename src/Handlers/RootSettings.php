@@ -33,8 +33,13 @@ class RootSettings
     
     $folder = isset($folder) && $folder
       ? $folder
-      : mb_eregi_replace(str_replace("\\", '-', Root::ROOT_PATH.Root::ROOT_FOLDERS), '', str_replace('\\', '-',
-        mb_strtolower($reflectionClass->getNamespaceName().'-'.$reflectionClass->getShortName())));
+      : $reflectionClass->getNamespaceName().'-'.$reflectionClass->getShortName()
+        |> mb_strtolower(...)
+        |> (fn($x) => str_replace('\\', '-', $x))
+        |>
+        (fn($x) => preg_replace('/'.preg_quote(str_replace('\\', '-', Root::ROOT_PATH.Root::ROOT_FOLDERS), '/').'/iu',
+          '', $x));
+    
     $folder = 'core-root-index' === $folder ? '/' : "$folder";
     
     $file = '/' === $folder || '' === $folder ? '' : "root-$folder.php";

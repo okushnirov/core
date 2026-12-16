@@ -39,9 +39,8 @@ class Render
       ? (int)$methods[$methodName]['доступен'] : -2);
     
     if (1 === $data->access) {
-      $data->name = Str::prepare($methods[$methodName]['название']
-        ?? $methods[$methodName]['название_'.Lang::getShort(Lang::$lang)]
-        ?? $methods[$methodName]['название_'.Lang::$lang] ?? '');
+      $data->name = Str::prepare($methods[$methodName]['название'] ?? $methods[$methodName]['название_'
+      .Lang::getShort(Lang::$lang)] ?? $methods[$methodName]['название_'.Lang::$lang] ?? '');
       
       $data->attribute = ' data-method-ref="'.$methodName.'"';
       $data->attribute .= ' data-method-state="'.(int)(1 === $data->access).'"';
@@ -386,7 +385,7 @@ class Render
     
     $isPrepare = self::isTrue($xml['prepare'] ?? '');
     $isLang = self::isTrue($xml['lang'] ?? '');
-    $array = $xmlData->xpath($isLang ? mb_ereg_replace('\$lang', Lang::getShort(Lang::$lang), $xml['xpath'])
+    $array = $xmlData->xpath($isLang ? preg_replace('/\$lang/u', Lang::getShort(Lang::$lang), $xml['xpath'])
       : $xml['xpath']) ?? [];
     $value = (string)($array[0] ?? '');
     
